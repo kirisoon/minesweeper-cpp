@@ -4,6 +4,8 @@
 #include <fstream>
 
 const int taille =8;
+const int dl[8]={1,0,1,1,-1,0,-1,-1};
+const int dc[8]={0,1,1,-1,0,-1,-1,1};
 
 
 using ligne = std::array <char,taille>;
@@ -93,8 +95,7 @@ int lireMines(std::string NomFichier, Grille & Mines)
 
 int compteVoisines(const Grille &Mines,int ligne,int colonne)
 {
-    const int dl[8]={1,0,1,1,-1,0,-1,-1};
-    const int dc[8]={0,1,1,-1,0,-1,-1,1};
+    
     int compteur =0;
     for(int d=0;d<8;++d)
     {
@@ -121,6 +122,19 @@ bool decouvre(const Grille &Mines,Grille &Jeu,int ligne,int colonne)
     {
         int compteur =compteVoisines(Mines,ligne,colonne);
         Jeu[ligne][colonne] = '0' + compteur;
+        if (Jeu[ligne][colonne] == '0')
+        { 
+            for(int d =0;d<8;++d)
+            {
+                if(dansGrille(Jeu,ligne+dl[d],colonne +dc[d]))
+                {
+                    if(Jeu[ligne + dl[d]][colonne + dc[d]] == '#')
+                    {
+                        decouvre(Mines,Jeu,ligne + dl[d],colonne + dc[d]);
+                    }
+                }
+            }
+        }
         return false;
     }
 }
