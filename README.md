@@ -21,11 +21,20 @@ Type the name of the mines file (for example mines.txt), then a row and a column
 In the mines file, each line is one mine: row column.
 
 1 1
+
 2 3
+
 5 5
+
 What's next
+
 [x] Open empty areas automatically (recursion)
+
 [ ] Random mines
+
 [ ] Flags
+
 [ ] Make it look nicer
+
 [ ] Save the best time
+
