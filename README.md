@@ -1,5 +1,6 @@
 # minesweeper-cpp
 Console grid game in C++
+
 My own take on Minesweeper, made in C++ during my first year of Computer Science at Université d'Angers.
 
 It's still a prototype. The mines aren't random yet: you give the program a text file with their positions, and it puts them on the board. It also looks pretty basic for now, just characters in the terminal. But it works, and I'm going to keep improving it.
